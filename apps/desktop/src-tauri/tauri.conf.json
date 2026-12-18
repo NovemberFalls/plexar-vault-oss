@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Plexar Vault",
+  "mainBinaryName": "Plexar Vault",
+  "version": "0.2.7",
+  "identifier": "dev.plexar.vault",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "Plexar Vault", "width": 1000, "height": 640, "transparent": false }],
+    "security": { "csp": "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "externalBin": ["binaries/pvault-service", "binaries/pvault", "binaries/pvault-mcp", "binaries/pvault-updater"],
+    "resources": { "../../../crates/vault-service/install.ps1": "install.ps1" },
+    "windows": {
+      "nsis": { "installMode": "perMachine", "installerHooks": "./windows/hooks.nsh" }
+    }
+  }
+}

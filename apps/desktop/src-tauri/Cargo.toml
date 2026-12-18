@@ -1,0 +1,46 @@
+[package]
+name = "plexar-vault-desktop"
+version = "0.2.7"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[workspace]
+
+[lib]
+name = "plexar_vault_desktop_lib"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+vault-core = { path = "../../../crates/vault-core" }
+vault-ipc = { path = "../../../crates/vault-ipc" }
+serde_json = "1"
+# pairing QR as SVG
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+# enrollment fingerprint; same version vault-ipc already uses
+sha2 = "0.10"
+# delete_old_vault removes the old master entry; same version vault-core already uses
+keyring = { version = "3", features = ["windows-native", "linux-native"] }
+
+# sealed add_secret (SPEC 9.10): the webview encrypts the value to a one-shot key
+p256 = { version = "0.13", features = ["ecdh"] }
+aes-gcm = "0.10"
+zeroize = "1"
+# same version vault-core already uses; wire encoding of the sealed fields
+base64 = "0.22"
+# SPEC 10.7 account API; same major version vault-core uses
+ureq = "2"
+# phone relay (SPEC 9.13): WebSocket over Windows TLS, room frames XChaCha20-Poly1305 keyed by HKDF
+tungstenite = { version = "0.26", features = ["native-tls"] }
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# SPEC 10.6 backup folder and file dialogs
+rfd = { version = "0.16", default-features = false }
+windows = { version = "0.62", features = ["Foundation", "Security_Credentials", "Security_Cryptography", "Storage_Streams"] }

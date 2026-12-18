@@ -1,0 +1,26 @@
+[package]
+name = "vault-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "vault_core"
+
+[dependencies]
+chacha20poly1305 = "0.10"
+keyring = { version = "3", features = ["windows-native", "linux-native"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+zeroize = "1"
+bip39 = { version = "2", default-features = false, features = ["std", "zeroize"] }
+hkdf = "0.12"
+sha2 = "0.10"
+thiserror = "2"
+percent-encoding = "2"
+ureq = "2"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Security_Cryptography", "Win32_Foundation"] }

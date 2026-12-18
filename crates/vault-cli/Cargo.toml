@@ -1,0 +1,20 @@
+[package]
+name = "vault-cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pvault"
+path = "src/main.rs"
+
+[dependencies]
+vault-ipc = { path = "../vault-ipc" }
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+
+[dev-dependencies]
+base64 = "0.22"
+rsa = { version = "0.9", features = ["sha2"] }
+sha2 = "0.10"

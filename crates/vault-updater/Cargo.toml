@@ -1,0 +1,25 @@
+[package]
+name = "vault-updater"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "vault_updater"
+
+[[bin]]
+name = "pvault-updater"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+vault-ipc = { path = "../vault-ipc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+minisign = "0.7"
+ureq = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.8"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Pipes"] }

@@ -1,0 +1,38 @@
+# Plexar Vault account service (docs/SPEC.md 10.7).
+# Deploy (project owner):
+#   1. npx wrangler d1 create plexar-vault-accounts   -> put its id in database_id below
+#   2. npx wrangler d1 migrations apply plexar-vault-accounts --remote
+#   3. npx wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET
+#      (provider callbacks: https://vault-api.plexar.tech/v1/cb/google and /v1/cb/github)
+#   4. npx wrangler deploy
+name = "plexar-vault-accounts"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+routes = [{ pattern = "vault-api.plexar.tech", custom_domain = true }]
+
+[triggers]
+crons = ["17 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "plexar-vault-accounts"
+database_id = "YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Sign-in, callback and token: 20 a minute per IP.
+[[ratelimits]]
+name = "IP_LIMIT"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Signed-in API: 300 a minute per IP, whatever the token.
+[[ratelimits]]
+name = "API_IP_LIMIT"
+namespace_id = "1003"
+simple = { limit = 300, period = 60 }
+
+# Signed-in API: 120 a minute per token.
+[[ratelimits]]
+name = "TOKEN_LIMIT"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }

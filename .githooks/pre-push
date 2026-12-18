@@ -1,0 +1,3 @@
+#!/bin/sh
+# Regression gate: nothing is pushed unless the full suite passes.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1 || { echo "pre-push: checks failed, push stopped"; exit 1; }
